@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Việc của nhóm · Todo</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell">Todo nhóm</div>
+  </header>
+  <main class="shell">
+    <h1>Việc của nhóm</h1>
+    <div class="summary" aria-label="Tổng quan">
+      <p><strong id="open-count">–</strong> Đang mở</p>
+      <p><strong id="done-count">–</strong> Đã hoàn thành</p>
+    </div>
+    <p id="feedback" class="feedback" role="status" aria-live="polite" hidden></p>
+    <div class="layout">
+      <section aria-labelledby="list-title">
+        <div class="list-header">
+          <h2 id="list-title">Danh sách việc</h2>
+          <form id="filter-form" class="filter-form">
+            <label>Tìm theo tên <input name="q" type="search" autocomplete="off"></label>
+            <label>Trạng thái
+              <select name="status">
+                <option value="">Tất cả</option>
+                <option value="false">Đang mở</option>
+                <option value="true">Đã hoàn thành</option>
+              </select>
+            </label>
+            <button type="submit">Lọc</button>
+          </form>
+        </div>
+        <ul id="tasks" class="tasks" aria-live="polite"></ul>
+        <p id="empty-list" hidden>Không có việc phù hợp.</p>
+      </section>
+      <aside class="sidebar">
+        <form id="create-form" class="panel">
+          <h2>Thêm việc</h2>
+          <label>Tên việc <input name="title" required autocomplete="off"></label>
+          <label>Hạn <input name="dueDate" type="date"></label>
+          <label>Người phụ trách <select name="assigneeId"><option value="">Chưa giao</option></select></label>
+          <button type="submit">Thêm việc</button>
+        </form>
+        <form id="cancel-form" class="panel">
+          <h2>Hủy theo số việc</h2>
+          <label>Số việc <input name="taskId" required inputmode="numeric" autocomplete="off"></label>
+          <button type="submit" class="secondary">Hủy việc</button>
+        </form>
+      </aside>
+    </div>
+  </main>
+  <dialog id="cancel-dialog" aria-labelledby="cancel-heading">
+    <form method="dialog">
+      <h2 id="cancel-heading">Xác nhận hủy việc</h2>
+      <p id="cancel-target"></p>
+      <div class="actions">
+        <button value="back" class="secondary" autofocus>Quay lại</button>
+        <button value="confirm" class="danger">Xác nhận hủy</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

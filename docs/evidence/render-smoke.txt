@@ -1,0 +1,3 @@
+Endpoint: https://cntt2-aidd-session12-btvn.onrender.com
+Revision: 2179367 (same application source as release documentation update)
+Created and cancelled demo task #7; retained original row. /tasks/1/cancel -> 409 TASK_STATE_CONFLICT /tasks/7/cancel -> 409 TASK_STATE_CONFLICT /tasks/7/complete -> 409 TASK_STATE_CONFLICT /tasks/999/cancel -> 404 TASK_NOT_FOUND /tasks/0/cancel -> 400 INVALID_ID Original V1 data unchanged; open report excludes cancelled items; creating and completing still works.

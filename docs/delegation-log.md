@@ -1,0 +1,11 @@
+# Nhật ký giao việc: bản 0.2
+
+| Task | Lời giao (tóm tắt) | Agent làm gì | Tôi kiểm bằng cách | Chỗ agent làm lệch, tôi xử lý | Commit |
+|---|---|---|---|---|---|
+| Plan | Đọc `AGENTS.md` và mã V1. Lập tiêu chí hủy việc, hai task TDD và cách giữ dữ liệu cũ. | Viết spec và plan trước phần code. | Kiểm 28 test gốc. Đối chiếu dữ liệu cũ, đường từ chối và các điểm dừng. | V1 là todo-api, nên áp dụng yêu cầu đổi ý cho việc Todo. Chủ dự án duyệt mã lỗi mới `TASK_STATE_CONFLICT`. | `d6a7f84` |
+| Đỏ 1 | Chỉ viết test hủy việc và kiểm các trường hợp từ chối. Chạy test rồi dừng. | Tạo `test/cancel-task.test.js` và lưu 5 kết quả đỏ. | Thấy bốn ca hủy gặp `404` vì chưa có route. Ca hoàn thành việc đã hủy nhận `200` thay vì `409`. | Giữ nguyên mã ứng dụng ở mốc đỏ. | `0841173` |
+| Xanh 1 | Nối hành vi hủy, giữ lịch sử và không sửa test. | Thêm route, chặn hai trạng thái và cập nhật API. | Chạy 33/33 test. So thư mục `test/` với commit đỏ. | Giữ trường `cancelled` tùy chọn để dữ liệu V1 dùng được. | `9d54f1e` |
+| Đỏ 2 | Chỉ viết test báo cáo, lọc và trang web. | Thêm bốn test về việc đã hủy và tài nguyên web. | Ba API giữ cách tính cũ, trang chủ trả 404 vì chưa có web. | Giữ nguyên mã ứng dụng ở mốc đỏ. | `6a78ab6` |
+| Xanh 2 | Dùng cùng điều kiện việc còn mở, nối giao diện và giữ nguyên test. | Sửa báo cáo, làm trang web và thêm lệnh build không phụ thuộc npm ngoài. | 37/37 test đạt. Diff `test/` trống và build thành công. | V1 thiếu lệnh build mà đề yêu cầu. Bổ sung một script đóng gói tài nguyên web. | `8eb7abc` |
+| Thử test | Tạm bỏ điều kiện từ chối hủy việc đã hoàn thành, chạy toàn bộ test và khôi phục. | Test C2 đỏ với `200 !== 409`. Khôi phục bằng `git restore -- src/routes/tasks.js`. | Chạy lại thấy 37/37 đạt. So diff mã và dữ liệu với commit xanh. | Thay đổi cố ý chỉ xuất hiện trong lần chạy test, không đi vào commit. | `8eb7abc` (mã đã khôi phục) |
+| Nghiệm thu | Mở bản chạy bằng `npm start`, thử cả đường từ chối và kiểm dữ liệu V1. | Bấm thử C1–C6 trên Chrome với bản sao dữ liệu. Lưu ảnh vào `docs/evidence/`. | Sau tải lại vẫn thấy việc #2 đã hủy, chỉ có một dòng. Tạo và hoàn thành được việc #7. | Không ghi vào dữ liệu gốc do bản thử dùng `TODO_DATA_DIR`. | Xem commit phát hành `v0.2`. |
